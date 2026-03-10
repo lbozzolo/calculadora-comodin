@@ -13,7 +13,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Calculadora de Costos",
-  description: "Calculadora de préstamos con múltiples opciones de pago",
+  description: "Calculadora de préstamos con múltiples opciones de pago.",
   generator: "v0.app",
 }
 
