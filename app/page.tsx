@@ -1,12 +1,41 @@
 "use client"
 
-import { useState } from "react"
+import { useState, ChangeEvent } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 export default function LoanCalculator() {
   const [loanAmount, setLoanAmount] = useState<string>("")
+  const [displayValue, setDisplayValue] = useState<string>("")
+
+  const handleAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const inputVal = e.target.value
+    // Quitar puntos (separadores de miles) para obtener el valor limpio
+    const stripped = inputVal.replace(/\./g, "")
+    // Reemplazar coma por punto para parseo numérico
+    const normalized = stripped.replace(",", ".")
+
+    // Permitir: vacío, solo dígitos, o dígitos con un decimal
+    if (normalized === "" || /^\d*\.?\d{0,2}$/.test(normalized)) {
+      setLoanAmount(normalized)
+
+      // Formatear para mostrar: miles con punto, decimal con coma
+      if (normalized === "") {
+        setDisplayValue("")
+      } else {
+        const parts = normalized.split(".")
+        const intFormatted = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+        if (parts.length > 1) {
+          setDisplayValue(intFormatted + "," + parts[1])
+        } else if (stripped.endsWith(",")) {
+          setDisplayValue(intFormatted + ",")
+        } else {
+          setDisplayValue(intFormatted)
+        }
+      }
+    }
+  }
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("es-AR", {
@@ -114,9 +143,10 @@ export default function LoanCalculator() {
               <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-xl">$</span>
               <Input
                 id="loan"
-                type="number"
-                value={loanAmount}
-                onChange={(e) => setLoanAmount(e.target.value)}
+                type="text"
+                inputMode="decimal"
+                value={displayValue}
+                onChange={handleAmountChange}
                 className="pl-10 text-xl py-4 h-14 bg-white border-2 border-gray-300 rounded-lg shadow-sm w-full"
                 placeholder="Ingrese el monto"
               />
