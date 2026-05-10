@@ -58,6 +58,7 @@ export default function LoanCalculator() {
       Number(process.env.NEXT_PUBLIC_RATE_6) || 0.135,
       Number(process.env.NEXT_PUBLIC_RATE_9) || 0.196,
       Number(process.env.NEXT_PUBLIC_RATE_12) || 0.255,
+      Number(process.env.NEXT_PUBLIC_RATE_18) || 0.35,
     ];
 
     const options = [
@@ -108,6 +109,14 @@ export default function LoanCalculator() {
         bgColor: "bg-neutral-50",
         textColor: "text-gray-700",
         borderColor: "border-neutral-150",
+      },
+      {
+        installments: 18,
+        type: "18 Cuotas de",
+        totalInterest: rates[6] + rates[0],
+        bgColor: "bg-zinc-50",
+        textColor: "text-gray-700",
+        borderColor: "border-zinc-200",
       },
     ];
 
@@ -161,7 +170,7 @@ export default function LoanCalculator() {
               {paymentOptions.map((option, index) => (
                 <Card
                   key={index}
-                  className={`${option.bgColor} ${option.borderColor} border-2 shadow-md hover:shadow-lg transition-shadow duration-300 rounded-lg`}
+                  className={`${option.bgColor} ${option.borderColor} border-2 shadow-md hover:shadow-lg transition-shadow duration-300 rounded-lg ${index === 0 ? "md:col-span-2" : ""}`}
                 >
                   <CardContent className="p-3">
                     <div className="text-center space-y-1">
